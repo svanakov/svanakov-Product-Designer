@@ -45,7 +45,7 @@
 
 - Telegram: t.me/babyoslik
 - Email: vanakovsergey4@yandex.ru
-- Локация: Тула, удалённо
+- Формат работы: удалённо или гибрид в Москве
 - Статус: ищет full-time работу
 
 ## Важные соглашения
