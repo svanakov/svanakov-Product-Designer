@@ -41,6 +41,16 @@ export const gallery = {
       ]) },
     ],
   },
+  'plata-ui': {
+    groups: [{ title: { ru: 'Экраны', en: 'Screens' }, items: [
+      { src: './uploads/plata/screen-home.webp', w: 786, h: 1704, cap: { ru: 'Главный экран Plata', en: 'Plata home screen' } },
+      { src: './uploads/plata/screen-payments.webp', w: 786, h: 1704, cap: { ru: 'Payments: отдельный блок Cash & ATMs', en: 'Payments: the Cash & ATMs section' } },
+      { src: './uploads/plata/screen-create-qr.webp', w: 786, h: 1704, cap: { ru: 'Withdraw with QR: выбор счёта и суммы', en: 'Withdraw with QR: choose an account and amount' } },
+      { src: './uploads/plata/screen-ready-qr.webp', w: 786, h: 1704, cap: { ru: 'Готовый QR и срок его действия', en: 'Ready QR and its validity period' } },
+      { src: './uploads/plata/screen-atm-map.webp', w: 786, h: 1704, cap: { ru: 'Карта и список ближайших банкоматов', en: 'Map and list of nearby ATMs' } },
+      { src: './uploads/plata/screen-atm-details.webp', w: 786, h: 1704, cap: { ru: 'Детали банкомата: часы, совместимость и ориентир', en: 'ATM details: hours, QR availability and landmark' } },
+    ] }],
+  },
   campus: {
     groups: [
       { title: { ru: 'Экраны', en: 'Screens' }, items: P('campus', 393, 852, [

@@ -97,12 +97,15 @@ body[data-page="home"] .container { max-width: 800px; }
 .cases { display: flex; flex-direction: column; gap: 48px; }
 .case-card { height: var(--card-h, auto); position: relative; --edge: rgb(0 0 0 / .16); --edge-blend: multiply; border-radius: 32px; background: var(--surface); overflow: hidden; max-height: 85vh; }
 .case-card__link { display: flex; flex-direction: column; gap: 6px; padding: 8px; box-sizing: border-box; height: 100%; text-decoration: none; color: inherit; }
+body[data-page="home"] .case-card__link { padding-bottom: 6px; }
 .case-card__cover { position: relative; overflow: hidden; aspect-ratio: 16 / 9; max-height: calc(85vh - 190px); flex: none; border-radius: 24px; background: var(--placeholder); }
 .case-card__cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 350ms ease-out; }
 .case-card__body { padding: 12px 10px 10px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+body[data-page="home"] .case-card__body { padding-bottom: 6px; flex: 1; }
 .case-card__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .case-card__year { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; flex: none; }
 .case-card__stack { margin-top: 6px !important; }
+body[data-page="home"] .case-card__stack { margin-top: auto !important; }
 .case-card__meta { display: flex; flex-direction: column; gap: 10px; }
 .case-card__platform { font-size: 16px; font-weight: 400; color: var(--muted); }
 .case-card__stack { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
@@ -116,6 +119,7 @@ body[data-page="home"] .container { max-width: 800px; }
 @media (max-width: 860px) {
   .case-card { max-height: 85vh; overflow-y: auto; }
   .case-card__body { padding: 10px 8px 6px; }
+  body[data-page="home"] .case-card__body { padding-bottom: 6px; }
 }
 
 /* Обводка в режиме наложения: смешивается с обложкой и фоном, а не лежит сплошной линией поверх. */
@@ -817,7 +821,7 @@ body[data-page="all-cases"] .case-card__link:hover .case-card__cover img { trans
 .cn-bar a[data-tip]:hover::after, .cn-bar a[data-tip]:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
 
 /* Теги в карточках кейсов чуть светлее, чем раньше */
-:root { --tag-bg: oklch(0.99 0.002 80); }
+:root { --tag-bg: oklch(0.94 0.004 80); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --tag-bg: oklch(0.3 0.004 80); } }
 :root[data-theme="dark"] { --tag-bg: oklch(0.3 0.004 80); }
 
@@ -895,7 +899,7 @@ html.m-open, html.m-open body { overflow: hidden; }
 @media (max-width: 720px) {
   /* кнопка «назад» не висит поверх заголовка: лежит в начале страницы и уезжает вместе с ней (вернуться можно кнопкой-сеткой в нижней панели) */
   .back-btn { position: absolute; }
-  body[data-page="case"] article { padding-top: 80px !important; }
+  body[data-page="case"] article.art { padding-top: 80px !important; }
 }
 @media (max-width: 720px) {
   /* точки у стопки кейсов не должны выходить за край экрана и растягивать страницу */

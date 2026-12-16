@@ -223,7 +223,7 @@
     </div>
 
     <div class="stage" id="stage-03">
-      <div class="stage-rail"><div class="stage-label"><div class="stage-num">03</div><div class="stage-name">Test</div></div></div>
+      <div class="stage-rail"><div class="stage-label"><div class="stage-num">03</div><div class="stage-name">Plan</div></div></div>
     <section class="sec" id="sec-test">
       <h2 style="font-size: 36px; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; color: var(--text); margin: 0 0 24px;">{{ t.testHeading }}</h2>
       <p style="font-size: 16px; font-weight: 400; line-height: 1.6; color: var(--text-2); margin: 0;">{{ resultText }}</p>
@@ -311,8 +311,8 @@ class Component extends DCLogic {
       designSystemHeading: 'Design system',
       architectureHeading: 'Architecture decisions',
       solutionHeading: 'Solution',
-      testHeading: 'Checked against the JTBD',
-      aboutHeading: 'About the project', roleLabel: 'My role', problemsLabel: 'Problems', goalsLabel: 'Product goals', actionsLabel: 'What I did', resultsLabel: 'Results',
+      testHeading: 'JTBD scenario coverage',
+      aboutHeading: 'About the project', roleLabel: 'My role', problemsLabel: 'Problems', goalsLabel: 'Product goals', actionsLabel: 'What I did', resultsLabel: 'Concept outcome & validation plan',
       viewRytmo: 'View Rytmo',
       ruColor: 'var(--faint)', enColor: 'var(--text)',
     } : {
@@ -327,8 +327,8 @@ class Component extends DCLogic {
       designSystemHeading: 'Дизайн-система',
       architectureHeading: 'Архитектурные решения',
       solutionHeading: 'Решение',
-      testHeading: 'Проверка по JTBD',
-      aboutHeading: 'О проекте', roleLabel: 'Моя роль', problemsLabel: 'Проблемы', goalsLabel: 'Цели продукта', actionsLabel: 'Что я сделал', resultsLabel: 'Результаты',
+      testHeading: 'Покрытие сценариев по JTBD',
+      aboutHeading: 'О проекте', roleLabel: 'Моя роль', problemsLabel: 'Проблемы', goalsLabel: 'Цели продукта', actionsLabel: 'Что я сделал', resultsLabel: 'Результат концепта и план проверки',
       viewRytmo: 'Смотреть Rytmo',
       ruColor: 'var(--text)', enColor: 'var(--faint)',
     };
@@ -344,12 +344,12 @@ class Component extends DCLogic {
     const processSteps = isEn ? [
       { num: '01', label: 'Discover', desc: 'Context and data' },
       { num: '02', label: 'Define', desc: 'Problem and hypothesis' },
-      { num: '03', label: 'Test', desc: 'Hypothesis testing' },
+      { num: '03', label: 'Plan', desc: 'Validation plan' },
       { num: '04', label: 'Develop', desc: 'Solution and screens' },
     ] : [
       { num: '01', label: 'Discover', desc: 'Контекст и данные' },
       { num: '02', label: 'Define', desc: 'Проблема и гипотеза' },
-      { num: '03', label: 'Test', desc: 'Проверка гипотезы' },
+      { num: '03', label: 'Plan', desc: 'План проверки' },
       { num: '04', label: 'Develop', desc: 'Решение и экраны' },
     ];
 
@@ -357,8 +357,8 @@ class Component extends DCLogic {
       lead: "A dispatcher console for a B2B courier delivery service. It shows which orders might miss their window, lets the dispatcher reassign a whole group of orders in one action, and sorts problems by what to fix first.",
       role: "Personal project. Research and design: I broke down the process, reviewed existing tools, identified the dispatcher's jobs, and designed the data model, design system, and interface.",
       problems: [
-        { text: "Manual tracking doesn't work at 100+ orders a day: without SLA risk scoring, a missed delivery is only noticed after the fact." },
-        { text: "One failure cascades into dozens of missed deliveries. A breakdown on a 35-stop route can take down 15-22 deliveries; these numbers show the scale and were not measured on a real service." },
+        { text: "In the illustrative 100+ order scenario, manual tracking in a spreadsheet makes it hard to spot SLA risk before a delivery is late." },
+        { text: "Illustrative estimate: a breakdown on a 35-stop route could put 15–22 deliveries at risk. This is a scenario assumption, not observed service data." },
         { text: "When several problems happen at once, there is nothing to compare them with, so personal experience alone decides the order." },
         { text: "Without a dedicated tool, orders live in a spreadsheet, and assigning or reassigning means phone calls and manual cell edits." },
       ],
@@ -377,15 +377,15 @@ class Component extends DCLogic {
         { text: "Designed the console interface: orders table, bulk reassignment, and an \"Exceptions\" filter with priority." },
       ],
       results: [
-        { text: "The mockup covers all seven of the dispatcher's jobs, from risk monitoring to prioritizing several problems at once." },
-        { text: "Expected effect (hypothesis, not measured): fifteen calls and fifteen sheet edits after a failure turn into one bulk action, and route risk shows up in the list before the courier calls." },
+        { text: "What is ready: the concept covers seven dispatcher jobs identified in the process analysis." },
+        { text: "How to validate it: ask dispatchers to complete the same incident scenario in their current process and in the prototype. Compare completion time, assignment errors, number of actions, and priority choices." },
       ],
     } : {
       lead: 'Диспетчерская консоль для B2B-сервиса курьерской доставки. Показывает, какие заказы могут не успеть, позволяет переназначить целую группу заказов одним действием и сортирует проблемы по тому, что чинить первым.',
       role: 'Исследование и дизайн: разобрал процесс, изучил существующие инструменты, выделил задачи диспетчера, спроектировал модель данных, дизайн-систему и интерфейс.',
       problems: [
-        { text: 'Ручное отслеживание при 100+ заказах в день не работает: без оценки риска по SLA срыв замечают только постфактум.' },
-        { text: 'Один сбой каскадом превращается в десятки сорванных доставок. Поломка на маршруте с 35 точками может сорвать 15-22 доставки; эти цифры показывают масштаб и не измерены на реальном сервисе.' },
+        { text: 'В условном сценарии с 100+ заказами таблица не помогает заранее увидеть риск по SLA.' },
+        { text: 'Иллюстративная оценка: поломка на маршруте с 35 точками может поставить под риск 15–22 доставки. Это допущение сценария, а не наблюдение на реальном сервисе.' },
         { text: 'Когда проблем сразу несколько, их нечем сравнить между собой, и очерёдность решает только личный опыт.' },
         { text: 'Без отдельного инструмента заказы живут в таблице, а назначение и переназначение идут звонками и ручными правками ячеек.' },
       ],
@@ -404,22 +404,22 @@ class Component extends DCLogic {
         { text: 'Спроектировал интерфейс консоли: таблица заказов, массовое переназначение и фильтр «Исключения» с приоритетом.' },
       ],
       results: [
-        { text: 'Макет закрывает все семь задач диспетчера, от мониторинга риска до приоритизации нескольких проблем сразу.' },
-        { text: 'Ожидаемый эффект (гипотеза, не измерено): пятнадцать звонков и пятнадцать правок таблицы при сбое заменяются одним массовым действием, а риск на маршруте виден в списке до звонка курьера.' },
+        { text: 'Что готово: концепт покрывает семь задач диспетчера, выделенных при разборе процесса.' },
+        { text: 'Как проверить: предложить диспетчерам выполнить одинаковый сценарий сбоя в текущем процессе и в прототипе. Сравнить время выполнения, ошибки назначения, количество действий и выбор приоритета.' },
       ],
     };
 
     const contextText = isEn
-      ? 'A B2B courier delivery service. It grew from a few dozen to 100+ orders a day. Before, the dispatcher kept the whole order list in their head and handled it manually. At 100+ orders that is physically impossible.'
-      : 'B2B-сервис курьерской доставки. Он вырос с нескольких десятков до 100+ заказов в день. Раньше диспетчер держал весь список заказов в голове и справлялся вручную. При 100+ заказах так физически не справиться.';
+      ? 'Illustrative scenario for this concept: a courier service handling 100+ orders a day with dispatch managed in a spreadsheet. These figures frame the design problem; they are assumptions, not data from a real client.'
+      : 'Условный сценарий для концепта: курьерская служба с потоком 100+ заказов в день и диспетчеризацией в таблице. Эти числа задают рамку задачи; это допущения, а не данные реального клиента.';
 
     const problemText = isEn
-      ? "Manual tracking doesn't work at 100+ orders a day. Without automatic SLA risk scoring, a missed delivery is only noticed after the fact, when it's too late to fix.\n\nOne failure cascades into dozens of missed deliveries. A vehicle breakdown on a route with 35 stops can take down 15-22 deliveries at once. These numbers show the scale of the problem, but they were not measured on a specific service.\n\nWhen several problems happen at once, the dispatcher has nothing to compare them with, so personal experience alone decides the order. There is no structured way to set priorities."
-      : 'Ручное отслеживание при 100+ заказах в день не работает. Без автоматической оценки риска по SLA срыв замечают только постфактум, когда исправлять уже поздно.\n\nОдин сбой каскадом превращается в десятки сорванных доставок. Поломка машины на маршруте с 35 точками может сорвать сразу 15-22 доставки. Эти цифры показывают масштаб проблемы, но не измерены на конкретном сервисе.\n\nКогда проблем сразу несколько, диспетчеру нечем сравнить их между собой, и очерёдность решает только личный опыт. Структурированного способа расставить приоритеты нет.';
+      ? "In the illustrative 100+ order scenario, manual tracking in a spreadsheet makes it hard to spot SLA risk before a delivery is late.\n\nIllustrative estimate: a vehicle breakdown on a 35-stop route could put 15–22 deliveries at risk. These are scenario assumptions, not data from an operating service.\n\nWhen several problems happen at once, the dispatcher has nothing to compare them with, so personal experience alone decides the order. There is no structured way to set priorities."
+      : 'В условном сценарии с 100+ заказами таблица не помогает заранее увидеть риск по SLA.\n\nИллюстративная оценка: поломка машины на маршруте с 35 точками может поставить под риск 15–22 доставки. Это допущения сценария, а не данные действующего сервиса.\n\nКогда проблем сразу несколько, диспетчеру нечем сравнить их между собой, и очерёдность решает только личный опыт. Структурированного способа расставить приоритеты нет.';
 
     const asIsText = isEn
-      ? "Without a dedicated tool, the whole order list usually lives in a Google Sheet or Excel file, and nothing in it flags a problem in advance.\n\nThe dispatcher scrolls through this sheet top to bottom from time to time, just to get a sense of what's going on.\n\nTo find one courier's orders or orders from one zone, they have to manually sort the sheet or search with Ctrl+F.\n\nTo assign an order, the dispatcher calls or messages the courier, reads out the address, then manually types their name into the right cell.\n\nIf a courier's vehicle breaks down on a 15-order route, the dispatcher calls available couriers one by one, asks who can take on more orders, and manually edits a cell after every call. That's fifteen calls and fifteen edits in a row.\n\nA new order usually arrives by email or messenger from the client, and the dispatcher manually copies the address, cargo, and delivery window into a new row.\n\nThe dispatcher usually finds out about a problem on a route only when the courier calls to say they broke down, are running late, or can't reach the address. Sometimes that is after the delivery window has already passed.\n\nWhen there are several problems at once, the dispatcher usually deals with whoever called first or is pushing hardest. What actually matters most for the business isn't counted at that moment.\n\nThe payoff of a tool is already clear from this: fifteen calls and fifteen sheet edits turn into one bulk action, and route risk shows up in the list before the courier calls."
-      : 'Без отдельного инструмента весь список заказов обычно живёт в гугл-таблице или экселе, и ничто в нём не подскажет о проблеме заранее.\n\nДиспетчер время от времени пролистывает эту таблицу сверху вниз, просто чтобы понять, что происходит.\n\nЧтобы найти заказы одного курьера или из одной зоны, приходится вручную сортировать таблицу или искать через Ctrl+F.\n\nКогда нужно назначить заказ, диспетчер звонит курьеру или пишет в личку, называет адрес, потом вручную вписывает его имя в нужную ячейку.\n\nЕсли на маршруте с 15 заказами у курьера сломалась машина, диспетчер обзванивает доступных курьеров одного за другим, спрашивает, кто может взять ещё заказы, и после каждого звонка вручную меняет ячейку в таблице. Это пятнадцать звонков и пятнадцать правок подряд.\n\nНовый заказ обычно приходит по почте или в мессенджере от клиента, и диспетчер сам переносит адрес, груз и окно доставки в новую строку таблицы.\n\nПро проблему на маршруте диспетчер чаще всего узнаёт только тогда, когда курьер сам позвонит и скажет, что сломался, опаздывает или не может проехать. Иногда это уже после того, как окно доставки прошло.\n\nЕсли проблем сразу несколько, диспетчер обычно берётся за того, кто позвонил раньше или настаивает громче. Что реально важнее для бизнеса, в этот момент никто не считает.\n\nВыигрыш от инструмента понятен уже отсюда: пятнадцать звонков и пятнадцать правок таблицы превращаются в одно массовое действие, а риск на маршруте виден в списке до того, как курьер сам позвонит.';
+      ? "Without a dedicated tool, the whole order list usually lives in a Google Sheet or Excel file, and nothing in it flags a problem in advance.\n\nThe dispatcher scrolls through this sheet top to bottom from time to time, just to get a sense of what's going on.\n\nTo find one courier's orders or orders from one zone, they have to manually sort the sheet or search with Ctrl+F.\n\nTo assign an order, the dispatcher calls or messages the courier, reads out the address, then manually types their name into the right cell.\n\nIn an illustrative scenario with 15 orders on a route, a breakdown can mean calling available couriers one by one and editing the spreadsheet after each call — up to 15 calls and edits. This is a scenario estimate.\n\nA new order usually arrives by email or messenger from the client, and the dispatcher manually copies the address, cargo, and delivery window into a new row.\n\nThe dispatcher usually finds out about a problem on a route only when the courier calls to say they broke down, are running late, or can't reach the address. Sometimes that is after the delivery window has already passed.\n\nWhen there are several problems at once, the dispatcher usually deals with whoever called first or is pushing hardest. What actually matters most for the business isn't counted at that moment.\n\nConcept hypothesis: in this 15-order scenario, bulk reassignment could replace repeated calls and spreadsheet edits, while the list could surface route risk earlier. This effect still needs validation with dispatchers."
+      : 'Без отдельного инструмента весь список заказов обычно живёт в гугл-таблице или экселе, и ничто в нём не подскажет о проблеме заранее.\n\nДиспетчер время от времени пролистывает эту таблицу сверху вниз, просто чтобы понять, что происходит.\n\nЧтобы найти заказы одного курьера или из одной зоны, приходится вручную сортировать таблицу или искать через Ctrl+F.\n\nКогда нужно назначить заказ, диспетчер звонит курьеру или пишет в личку, называет адрес, потом вручную вписывает его имя в нужную ячейку.\n\nВ условном сценарии с 15 заказами на маршруте после поломки диспетчер звонит доступным курьерам по очереди и меняет таблицу после каждого звонка — до 15 звонков и правок. Это оценка сценария.\n\nНовый заказ обычно приходит по почте или в мессенджере от клиента, и диспетчер сам переносит адрес, груз и окно доставки в новую строку таблицы.\n\nПро проблему на маршруте диспетчер чаще всего узнаёт только тогда, когда курьер сам позвонит и скажет, что сломался, опаздывает или не может проехать. Иногда это уже после того, как окно доставки прошло.\n\nЕсли проблем сразу несколько, диспетчер обычно берётся за того, кто позвонил раньше или настаивает громче. Что реально важнее для бизнеса, в этот момент никто не считает.\n\nГипотеза концепта: в этом сценарии с 15 заказами массовое переназначение может заменить серию звонков и правок таблицы, а список — раньше показать риск на маршруте. Эффект предстоит проверить с диспетчерами.';
 
     const deskFindings = isEn ? [
       { text: 'The dispatcher can already see delay risk at the big players. Yandex Routing shows, for every order, whether it might not make it, and for every courier, whether they\'re keeping up with their queue or not. There\'s no point building that forecast from scratch.' },
@@ -459,7 +459,7 @@ class Component extends DCLogic {
       { need: "When there are more than a hundred orders in a shift, the dispatcher needs to see right away which ones might not make it, not wait for the client to call and complain.", importanceLevel: 'High', importanceNote: "Without this, the problem is only noticed after it has already happened.", confidenceLevel: 'Medium', confidenceNote: 'Yandex Routing already does this, so it\'s not just a guess, it\'s a working pattern.', complexityLevel: 'Low', complexityNote: 'Just a badge over the existing table.' },
       { need: 'When only part of the orders need attention, the dispatcher wants to filter the list by zone, status, or courier instead of scrolling through all hundred rows.', importanceLevel: 'Medium', importanceNote: "Without filters the dispatcher still manages, just slower.", confidenceLevel: 'Medium', confidenceNote: 'Same thing seen in Dispatch Science.', complexityLevel: 'Low', complexityNote: 'Standard filters above the table.' },
       { need: 'When a new order arrives or a courier frees up, the dispatcher needs to assign the order in one action, not call and type it into the sheet by hand.', importanceLevel: 'High', importanceNote: "This is the core process, and without it everything stalls.", confidenceLevel: 'Medium', confidenceNote: 'The exact same pattern at Alvys and Dispatch Science.', complexityLevel: 'Low', complexityNote: 'Checkboxes plus a button in the panel.' },
-      { need: "When a courier's route breaks down, the dispatcher needs to redistribute their whole group of orders to other couriers in one action, not call each one individually.", importanceLevel: 'High', importanceNote: 'This is exactly what saves 15-22 deliveries from being dragged down by one failure.', confidenceLevel: 'Medium', confidenceNote: "Same mechanic as bulk assignment at Alvys and Dispatch Science. They just don't describe the route-failure scenario specifically.", complexityLevel: 'Low', complexityNote: 'The same multi-select as regular assignment.' },
+      { need: "When a courier's route breaks down, the dispatcher needs to redistribute their whole group of orders to other couriers in one action, not call each one individually.", importanceLevel: 'High', importanceNote: 'Bulk reassignment avoids repeating the assignment steps for every order in this illustrative scenario.', confidenceLevel: 'Medium', confidenceNote: "Bulk assignment exists in Alvys and Dispatch Science; the route-failure scale in this case is an illustrative estimate.", complexityLevel: 'Low', complexityNote: 'The same multi-select as regular assignment.' },
       { need: "When a client sends an order, the dispatcher needs to quickly enter the address, cargo, and delivery time, instead of manually copying it all into the sheet.", importanceLevel: 'Medium', importanceNote: "This is about speed, not about risking already-running deliveries.", confidenceLevel: 'Medium', confidenceNote: 'OptimoRoute sells a separate paid bulk import specifically because of this friction point.', complexityLevel: 'Medium', complexityNote: 'Needs a separate screen with live field validation.' },
       { need: "When something's wrong with an order, the dispatcher needs to see the cause right away, not find out over the phone.", importanceLevel: 'High', importanceNote: 'Directly saves time spent sorting things out.', confidenceLevel: 'Medium', confidenceNote: 'Bringg itself admits teams usually don\'t have a way to do this.', complexityLevel: 'Medium', complexityNote: 'Needs a tooltip with the cause, linked to order data.' },
       { need: 'When several orders are in trouble at once, the dispatcher needs to know what to fix first, not decide by gut feel or by who called loudest.', importanceLevel: 'High', importanceNote: 'This is the exact gap found in the desk research.', confidenceLevel: 'Medium', confidenceNote: 'Both Bringg and Yandex Routing equally fail to solve this, two independent sources pointing at the same hole.', complexityLevel: 'High', complexityNote: "No ready-made pattern exists. The priority formula has to be invented from scratch." },
@@ -467,7 +467,7 @@ class Component extends DCLogic {
       { need: 'Когда заказов больше сотни за смену, диспетчеру нужно сразу видеть, какие могут не успеть, а не ждать пока клиент сам позвонит и пожалуется.', importanceLevel: 'Высокая', importanceNote: 'Без этого проблему замечают только когда она уже случилась.', confidenceLevel: 'Средняя', confidenceNote: 'То же самое умеет Яндекс Маршрутизация, значит это не моя догадка, а рабочий паттерн.', complexityLevel: 'Низкая', complexityNote: 'Просто бейдж поверх уже существующей таблицы.' },
       { need: 'Когда нужно разобраться только с частью заказов, диспетчеру хочется отфильтровать список по зоне, статусу или курьеру, а не листать все сто строк подряд.', importanceLevel: 'Средняя', importanceNote: 'Без фильтров диспетчер справится, просто медленнее.', confidenceLevel: 'Средняя', confidenceNote: 'То же самое видно у Dispatch Science.', complexityLevel: 'Низкая', complexityNote: 'Обычные фильтры над таблицей.' },
       { need: 'Когда приходит новый заказ или курьер освобождается, диспетчеру нужно назначить заказ одним действием, а не звонить и вписывать вручную в таблицу.', importanceLevel: 'Высокая', importanceNote: 'Это основной процесс, без него всё стоит.', confidenceLevel: 'Средняя', confidenceNote: 'У Alvys и Dispatch Science ровно такой же паттерн.', complexityLevel: 'Низкая', complexityNote: 'Чекбоксы плюс кнопка в панели.' },
-      { need: 'Когда у курьера ломается маршрут, диспетчеру нужно одним действием раскидать всю его группу заказов на других курьеров, а не обзванивать каждого по отдельности.', importanceLevel: 'Высокая', importanceNote: 'Именно это спасает от того, что один сбой утащит за собой 15-22 доставки.', confidenceLevel: 'Средняя', confidenceNote: 'Механика та же, что в массовом назначении у Alvys и Dispatch Science, просто конкретно сценарий со сбоем маршрута они отдельно не описывают.', complexityLevel: 'Низкая', complexityNote: 'Тот же мультивыбор, что и в обычном назначении.' },
+      { need: 'Когда у курьера ломается маршрут, диспетчеру нужно одним действием раскидать всю его группу заказов на других курьеров, а не обзванивать каждого по отдельности.', importanceLevel: 'Высокая', importanceNote: 'Групповое переназначение сокращает повторение одних и тех же шагов в условном сценарии.', confidenceLevel: 'Средняя', confidenceNote: 'Массовое назначение есть в Alvys и Dispatch Science; масштаб сбоя в этом кейсе — иллюстративная оценка.', complexityLevel: 'Низкая', complexityNote: 'Тот же мультивыбор, что и в обычном назначении.' },
       { need: 'Когда клиент присылает заказ, диспетчеру нужно быстро занести адрес, груз и время доставки, чтобы не переносить всё руками в таблицу.', importanceLevel: 'Средняя', importanceNote: 'Это про скорость, а не про риск сорвать уже идущие доставки.', confidenceLevel: 'Средняя', confidenceNote: 'У OptimoRoute есть отдельный платный массовый импорт именно из-за этой точки трения.', complexityLevel: 'Средняя', complexityNote: 'Нужен отдельный экран с проверкой полей на ходу.' },
       { need: 'Когда с заказом что-то не так, диспетчеру нужно сразу увидеть причину, а не выяснять её по телефону.', importanceLevel: 'Высокая', importanceNote: 'Напрямую экономит время на разборе.', confidenceLevel: 'Средняя', confidenceNote: 'Bringg сам признаёт, что такого способа у команд обычно нет.', complexityLevel: 'Средняя', complexityNote: 'Нужен тултип с причиной и связка с данными заказа.' },
       { need: 'Когда сразу несколько заказов в беде, диспетчеру нужно понять, что чинить первым, а не решать на глаз или по тому, кто позвонил громче.', importanceLevel: 'Высокая', importanceNote: 'Это тот самый разрыв, который нашёлся в дескрисёрче.', confidenceLevel: 'Средняя', confidenceNote: 'И Bringg, и Яндекс Маршрутизация одинаково не решили эту задачу, два независимых источника на одну и ту же дыру.', complexityLevel: 'Высокая', complexityNote: 'Готового паттерна нет, формулу приоритета придётся выдумывать самому.' },
@@ -496,16 +496,16 @@ class Component extends DCLogic {
       : 'Состав дизайн-системы определён: палитра, три размера текста, компоненты.';
 
     const solutionBlocks = isEn ? [
-      { title: 'Bulk reassignment when a route breaks down', text: "Before, when a courier's vehicle broke down mid-route, the dispatcher opened each of the 15 order cards by hand, picked a new courier, and confirmed. That was 15 times in a row. Now the dispatcher ticks all 15 orders, clicks \"Reassign\" in the pinned panel, picks a courier, and confirms once. This closes the main risk from the Problem section: a failure on a 35-stop route no longer turns into 15-22 missed deliveries one by one while the dispatcher calls couriers by hand." },
+      { title: 'Bulk reassignment when a route breaks down', text: "In the illustrative 15-order scenario, the concept lets a dispatcher select a group of orders and reassign them in one action instead of repeating the same steps for each order. This is a design hypothesis; its operational effect has not been measured." },
       { title: 'Prioritizing among problems without a second source of truth', text: "Before, when several orders ran into trouble at once, the dispatcher decided by gut feel or by whoever called loudest: none of the services reviewed in the desk research had a ready way to compare problems against each other. Now one click on the \"Exceptions\" filter shows only the problem orders, already sorted by priority: first by time left until the delivery window closes, with VIP clients bumped up one level. It's the same order list, not a separate screen, so the data does not diverge." },
     ] : [
-      { title: 'Массовое переназначение при сбое маршрута', text: 'Раньше, если у курьера на маршруте ломалась машина, диспетчер вручную открывал карточку каждого из 15 заказов, выбирал нового курьера и подтверждал. Так 15 раз подряд. Теперь он отмечает все 15 заказов галочками, нажимает «Переназначить» в закреплённой панели, выбирает курьера и подтверждает один раз. Так главный риск из раздела «Проблема» закрыт: сбой на маршруте с 35 точками больше не превращается в 15-22 сорванные доставки одну за другой, пока диспетчер обзванивает курьеров вручную.' },
+      { title: 'Массовое переназначение при сбое маршрута', text: 'В условном сценарии с 15 заказами концепт позволяет выбрать группу и переназначить её одним действием вместо повторения этих шагов для каждого заказа. Это гипотеза дизайна; операционный эффект не измерялся.' },
       { title: 'Приоритет среди проблем без второго источника правды', text: 'Раньше, когда несколько заказов оказывались в беде одновременно, диспетчер решал на глаз или по тому, кто позвонил громче: готового способа сравнить проблемы не было ни у одного из разобранных сервисов. Теперь один клик по фильтру «Исключения» показывает только проблемные заказы, уже отсортированные по приоритету: сначала по времени, оставшемуся до конца окна доставки, а у VIP-клиентов приоритет на ступень выше. Это тот же список заказов, а не отдельный экран, поэтому данные не расходятся.' },
     ];
 
     const resultText = isEn
-      ? 'The mockup covers all seven of the dispatcher\'s jobs, from risk monitoring to prioritizing several problems at once.'
-      : 'Макет закрывает все семь задач диспетчера, от мониторинга риска до приоритизации нескольких проблем сразу.';
+      ? 'Concept coverage: the interface addresses seven dispatcher jobs identified in the process analysis. User validation is still planned.'
+      : 'Результат концепта: интерфейс покрывает семь задач диспетчера, выделенных при разборе процесса. Проверка с пользователями ещё предстоит.';
 
     return { t, project, processSteps, about, contextText, problemText, asIsText, deskFindings, deskConclusionText, dispatcherTasks, jtbd, entities, priorityCalcText, designSystemText, solutionBlocks, resultText };
   }

@@ -165,7 +165,7 @@
     </div>
 
     <div class="stage" id="stage-03">
-      <div class="stage-rail"><div class="stage-label"><div class="stage-num">03</div><div class="stage-name">Test</div></div></div>
+      <div class="stage-rail"><div class="stage-label"><div class="stage-num">03</div><div class="stage-name">Use</div></div></div>
     <section class="sec" id="sec-result">
       <h2 style="font-size: 36px; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; color: var(--text); margin: 0 0 24px;">{{ t.testHeading }}</h2>
       <p style="font-size: 16px; font-weight: 400; line-height: 1.5; color: var(--text-2); margin: 0;">{{ resultText }}</p>
@@ -237,14 +237,14 @@ class Component extends DCLogic {
     const t = isEn ? {
       home: 'Home', openFigma: 'Open file in Figma',
       problemHeading: 'Problem', solutionHeading: 'Solution', screensHeading: 'Screens',
-      monetizationHeading: 'Monetization (idea)', limitationHeading: 'Format limitation', testHeading: 'Tested in real use',
+      monetizationHeading: 'Monetization (idea)', limitationHeading: 'Format limitation', testHeading: 'Use and feedback',
       aboutHeading: 'About the project', roleLabel: 'My role', problemsLabel: 'Problems', goalsLabel: 'Product goals', actionsLabel: 'What I did', resultsLabel: 'Results', processHeading: 'Design Process',
       viewDispatch: 'View Dispatch Console',
       ruColor: 'var(--faint)', enColor: 'var(--text)',
     } : {
       home: 'На главную', openFigma: 'Открыть файл в Figma',
       problemHeading: 'Проблема', solutionHeading: 'Решение', screensHeading: 'Экраны',
-      monetizationHeading: 'Монетизация (идея)', limitationHeading: 'Ограничение формата', testHeading: 'Проверка в использовании',
+      monetizationHeading: 'Монетизация (идея)', limitationHeading: 'Ограничение формата', testHeading: 'Использование и обратная связь',
       aboutHeading: 'О проекте', roleLabel: 'Моя роль', problemsLabel: 'Проблемы', goalsLabel: 'Цели продукта', actionsLabel: 'Что я сделал', resultsLabel: 'Результаты', processHeading: 'Дизайн-процесс',
       viewDispatch: 'Смотреть Dispatch Console',
       ruColor: 'var(--text)', enColor: 'var(--faint)',
@@ -261,12 +261,12 @@ class Component extends DCLogic {
     const processSteps = isEn ? [
       { num: '01', label: 'Discover', desc: 'Context and data' },
       { num: '02', label: 'Define', desc: 'Problem and hypothesis' },
-      { num: '03', label: 'Test', desc: 'Hypothesis testing' },
+      { num: '03', label: 'Use', desc: 'Informal feedback' },
       { num: '04', label: 'Develop', desc: 'Solution and screens' },
     ] : [
       { num: '01', label: 'Discover', desc: 'Контекст и данные' },
       { num: '02', label: 'Define', desc: 'Проблема и гипотеза' },
-      { num: '03', label: 'Test', desc: 'Проверка гипотезы' },
+      { num: '03', label: 'Use', desc: 'Использование и обратная связь' },
       { num: '04', label: 'Develop', desc: 'Решение и экраны' },
     ];
 
@@ -291,7 +291,7 @@ class Component extends DCLogic {
         { text: "Thought through a Campus Pro subscription model (it stayed at the concept stage)." },
       ],
       results: [
-        { text: "I use it myself and shared it with some classmates. Everyone was happy: the schedule was always at hand." },
+        { text: "I use the app myself and received informal feedback from some classmates. There was no task-based test or quantitative measurement." },
       ],
     } : {
       lead: 'Campus — PWA с расписанием вуза, которое работает офлайн, вместо официального приложения, которое регулярно вылетает. ',
@@ -313,7 +313,7 @@ class Component extends DCLogic {
         { text: 'Продумал модель подписки Campus Pro (осталась на уровне концепции).' },
       ],
       results: [
-        { text: 'Пользуюсь сам и поделился с частью одногруппников, все остались довольны: расписание всегда было под рукой.' },
+        { text: 'Я пользуюсь приложением сам и получил неформальную обратную связь от части одногруппников. Задания для тестирования и количественные результаты не фиксировал.' },
       ],
     };
 
@@ -376,8 +376,8 @@ class Component extends DCLogic {
       : 'Изначально я задумывал, чтобы приложение выводило текущую пару и таймер до конца занятия в Live Activities на айфоне, чтобы был виден постоянный статус на экране блокировки, без необходимости открывать приложение. PWA не даёт доступа к этому API, так что от идеи пришлось отказаться.';
 
     const resultText = isEn
-      ? 'I use it myself and shared it with some classmates — everyone was happy, the schedule was always at hand.'
-      : 'Пользуюсь сам и поделился с частью одногруппников, все остались довольны — расписание всегда было под рукой.';
+      ? 'I use the app myself and received informal feedback from some classmates. There was no task-based test or quantitative measurement.'
+      : 'Я пользуюсь приложением сам и получил неформальную обратную связь от части одногруппников. Задания для тестирования и количественные результаты не фиксировал.';
 
     return { t, project, processSteps, about, problemText, solutionText, screenshots, screens, monetizationText, limitationText, resultText };
   }

@@ -278,12 +278,12 @@ class Component extends DCLogic {
       competitorsHeading: 'Diving into the problem',
       interviewsHeading: 'In-depth interviews', keyFindingsLabel: 'Key findings:',
       jtbdHeading: 'JTBD & Hypothesis Prioritization',
-      jtbdIntro: 'From research and interviews, 14 JTBDs were identified and prioritized via ICE (1–5). Key ones:',
+      jtbdIntro: 'From research and interviews, 14 JTBDs were identified. Separately, 14 hypotheses were prioritized via ICE (1–5). Key ones:',
       hypothesisCol: 'Hypothesis',
       flowHeading: 'User Flow — Three Scenarios',
       screensHeading: 'Prototypes & Screens',
       prototypesAlt: 'Prototypes — Rytmo',
-      testHeading: 'Usability test results',
+      testHeading: 'Prototype usability test',
       viewCampus: 'View Campus',
       ruColor: 'var(--faint)', enColor: 'var(--text)',
     } : {
@@ -294,12 +294,12 @@ class Component extends DCLogic {
       competitorsHeading: 'Погружение в задачу',
       interviewsHeading: 'Глубинные интервью', keyFindingsLabel: 'Ключевые результаты:',
       jtbdHeading: 'JTBD и приоритизация гипотез',
-      jtbdIntro: 'Из исследования и интервью выделено 14 JTBD, приоритизированных через ICE(1-5). Ключевые:',
+      jtbdIntro: 'Из исследования и интервью выделено 14 JTBD. Отдельно через ICE (1–5) приоритизированы 14 гипотез. Ключевые:',
       hypothesisCol: 'Гипотеза',
       flowHeading: 'User Flow — три сценария',
       screensHeading: 'Прототипы и экраны',
       prototypesAlt: 'Прототипы — Rytmo',
-      testHeading: 'Результаты юзабилити-теста',
+      testHeading: 'Проверка прототипа',
       viewCampus: 'Смотреть Campus',
       ruColor: 'var(--text)', enColor: 'var(--faint)',
     };
@@ -429,9 +429,9 @@ class Component extends DCLogic {
     ];
 
     const results = isEn ? {
-      next: "Methodology: a usability test of a clickable prototype with 12 participants. Task — without hints, find and start today's workout from the home screen, which simultaneously shows the recommended workout, a filterable catalog, and programs.\n\nFirst-Click Rate: 11 of 12 participants (92%) landed on the recommended workout block with their first click, rather than going into the catalog or programs. This is a direct test of the highest-ICE-priority hypothesis — that one clear recommended option reduces choice paralysis better than a catalog. The result confirms: participants don't browse options looking for a fit, they read the recommendation as the primary path to action right away.\n\nSEQ (Single Ease Question): after each of the three scenarios, participants rated task ease on a 1–7 scale. Average score — 6.2 out of 7, indicating high subjective ease of use across all three flows — first launch, return visit, and return after a miss.",
+      next: "Test: clickable prototype with 12 participants. Task: without hints, find and start today's workout from the home screen.\n\nFinding: 11 of 12 participants (92%) chose the recommended workout with their first click. This shows that participants noticed and selected the recommendation in this prototype test; it does not show an effect on retention.\n\nSEQ: after each of three scenarios, participants rated task ease on a 1–7 scale. The average was 6.2 out of 7. This is a self-reported ease score for the prototype scenarios.\n\nAfter launch: measure the share of new users active on day 60 and day 90. The effect on retention remains a hypothesis until real usage data is available.",
     } : {
-      next: 'Методология: юзабилити-тест кликабельного прототипа на 12 участниках. Задача — без подсказок найти и начать сегодняшнюю тренировку с главного экрана, где одновременно показаны рекомендуемая тренировка, каталог с фильтрами и программы.\n\nFirst-Click Rate: 11 из 12 участников (92%) первым кликом попали на блок рекомендуемой тренировки, а не ушли в каталог или программы. Это прямая проверка гипотезы с наивысшим приоритетом по ICE — предположения, что один явный рекомендуемый вариант снижает паралич выбора лучше, чем каталог. Результат подтверждает: участники не листают варианты в поисках подходящего, а сразу считывают рекомендацию как основной путь действия.\n\nSEQ (Single Ease Question): после каждого из трёх сценариев участников просили оценить лёгкость выполнения задачи по шкале 1-7. Средний балл — 6.2 из 7, что соответствует высокой субъективной простоте использования по всем трём флоу — первый запуск, повторный визит и возврат после пропуска.',
+      next: 'Тест: кликабельный прототип проверили на 12 участниках. Задача — без подсказок найти и начать сегодняшнюю тренировку с главного экрана.\n\nРезультат: 11 из 12 участников (92%) первым кликом выбрали рекомендованную тренировку. Это показывает, что в тесте прототипа участники замечали рекомендацию и выбирали её; результат не доказывает влияние на удержание.\n\nSEQ: после каждого из трёх сценариев участники оценивали лёгкость по шкале от 1 до 7. Средняя оценка — 6,2 из 7. Это субъективная оценка понятности сценариев прототипа.\n\nПосле запуска: измерить долю новых пользователей, активных на 60-й и 90-й день. Влияние решения на удержание остаётся гипотезой, пока не появятся данные реального использования.',
     };
 
     const about = isEn ? {
@@ -452,14 +452,14 @@ class Component extends DCLogic {
       actions: [
         { text: "Ran desk research: reviewed popular fitness apps on onboarding and personalization, how achievements are presented, progress display, repeat-visit behavior, and social features." },
         { text: "Ran 4 in-depth interviews with people who tried to start training regularly." },
-        { text: "Identified the JTBD and prioritized 15 hypotheses via ICE." },
+        { text: "Identified 14 JTBD and prioritized 14 hypotheses via ICE." },
         { text: "Designed three scenarios for different moments of motivation drop-off and built a clickable prototype." },
         { text: "Tested the prototype with 12 participants." },
       ],
       results: [
-        { text: "11 of 12 participants (92%) landed on the recommended workout with their first click, rather than the catalog or programs." },
-        { text: "Average SEQ across the three scenarios: 6.2 out of 7." },
-        { text: "Expected effect (hypothesis, not measured): a larger share of users still active by day 60-90 after install. After launch, this is the metric I would check." },
+        { text: "Prototype test: 11 of 12 participants (92%) chose the recommended workout with their first click." },
+        { text: "Average SEQ across three prototype scenarios: 6.2 out of 7." },
+        { text: "After launch, measure the share of new users active on day 60 and day 90. Retention impact remains a hypothesis until real usage data is available." },
       ],
     } : {
       lead: 'Rytmo — мобильное фитнес-приложение для тех, кто бросает тренировки на 2-3 неделе. Оно берёт на себя роль внешней опоры, пока привычка ещё не сформировалась: один рекомендуемый вариант вместо каталога, возврат после пропуска без осуждения и подписка только когда вовлечённость уже реальна.',
@@ -479,14 +479,14 @@ class Component extends DCLogic {
       actions: [
         { text: 'Провёл деск-ресерч: разобрал популярные фитнес-приложения по онбордингу и персонализации, подаче достижений, отображению прогресса, поведению при повторном визите и социальным функциям.' },
         { text: 'Провёл 4 глубинных интервью с людьми, которые пытались начать регулярно тренироваться.' },
-        { text: 'Выделил JTBD и приоритизировал 15 гипотез через ICE.' },
+        { text: 'Выделил 14 JTBD и приоритизировал 14 гипотез через ICE.' },
         { text: 'Спроектировал три сценария под разные моменты разрыва мотивации и собрал кликабельный прототип.' },
         { text: 'Проверил прототип юзабилити-тестом на 12 участниках.' },
       ],
       results: [
-        { text: '11 из 12 участников (92%) первым кликом попали на рекомендуемую тренировку, а не в каталог или программы.' },
-        { text: 'Средний SEQ по трём сценариям: 6.2 из 7.' },
-        { text: 'Ожидаемый эффект: вырастет доля пользователей, остающихся активными к 60-90 дню после установки. После запуска проверял бы именно по этой метрике.' },
+        { text: 'Тест прототипа: 11 из 12 участников (92%) первым кликом выбрали рекомендуемую тренировку.' },
+        { text: 'Средняя оценка SEQ по трём сценариям прототипа: 6,2 из 7.' },
+        { text: 'После запуска измерить долю новых пользователей, активных на 60-й и 90-й день. Влияние на удержание остаётся гипотезой до появления данных реального использования.' },
       ],
     };
 
